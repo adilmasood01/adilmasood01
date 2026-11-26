@@ -1,16 +1,149 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import profile from '../data/profile.json' with { type: 'json' };
-const out = new URL('../assets/', import.meta.url), mono = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace', sans = "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
-const themes={light:{bg:'#ffffff',ink:'#14201d',muted:'#486157',line:'#b9c8c1',card:'#f8fbf9',accent:'#087e5b',grid:'#e4ece8'},dark:{bg:'#0b1110',ink:'#e5f4ee',muted:'#a9c1b7',line:'#355047',card:'#101917',accent:'#4ee3ad',grid:'#16241f'}};
-const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const svg=(w,h,b)=>`<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img"><style>.mono{font-family:${mono}}.sans{font-family:${sans}}@media (prefers-reduced-motion:reduce){.cursor{animation:none}}.cursor{animation:blink 1.8s steps(1,end) infinite}@keyframes blink{50%{opacity:0}}</style>${b}</svg>`;
-const grid=t=>`<defs><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="${t.grid}"/></pattern></defs><rect width="100%" height="100%" fill="${t.bg}"/><rect width="100%" height="100%" fill="url(#grid)"/>`, text=(x,y,v,c,s,col,e='')=>`<text x="${x}" y="${y}" class="${c}" font-size="${s}" fill="${col}" ${e}>${esc(v)}</text>`;
-const wrap=(v,n)=>{const r=[''];for(const w of v.split(' ')){const l=r.at(-1);if(`${l} ${w}`.trim().length>n)r.push(w);else r[r.length-1]=`${l} ${w}`.trim()}return r}; const save=(n,c)=>writeFile(new URL(n,out),c); await mkdir(out,{recursive:true});
-for(const [mode,t] of Object.entries(themes)){
- await save(`banner-${mode}.svg`,svg(830,236,`${grid(t)}<rect x="18" y="18" width="794" height="200" rx="4" fill="${t.card}" stroke="${t.line}"/><path d="M18 51H812" stroke="${t.line}"/><circle cx="38" cy="34" r="4" fill="${t.accent}"/>${text(52,38,'adil@github:~/profile-readme','mono',12,t.muted)}${text(48,86,'$ whoami','mono',13,t.accent)}${text(48,132,profile.name,'mono',35,t.ink,'font-weight="700"')}${text(48,164,profile.role,'mono',15,t.accent)}${text(48,191,profile.summary,'sans',15,t.muted)}<rect class="cursor" x="48" y="201" width="9" height="2" fill="${t.accent}"/>`));
- await save(`divider-${mode}.svg`,svg(830,32,`<rect width="830" height="32" fill="${t.bg}"/>${text(0,20,'//','mono',12,t.accent,'font-weight="700"')}<path d="M25 16H830" stroke="${t.line}"/>`));
- for(const p of profile.projects){const lines=wrap(p.description,37),h=98+lines.length*20;await save(`project-${p.number}-${mode}.svg`,svg(400,h,`${grid(t)}<rect x="1" y="1" width="398" height="${h-2}" rx="4" fill="${t.card}" stroke="${t.line}"/>${text(22,28,`[${p.number}] ${p.category}`,'mono',12,t.accent,'font-weight="700"')}${text(22,57,p.name,'mono',20,t.ink,'font-weight="700"')}${lines.map((l,i)=>text(22,82+i*20,l,'sans',14,t.muted)).join('')}`))}
- for(const [i,[label,values]] of profile.stack.entries()){const lines=wrap(values,46),h=63+lines.length*18;await save(`stack-${String(i+1).padStart(2,'0')}-${mode}.svg`,svg(400,h,`<rect x="1" y="1" width="398" height="${h-2}" rx="4" fill="${t.card}" stroke="${t.line}"/><rect x="1" y="1" width="3" height="${h-2}" fill="${t.accent}"/>${text(18,25,label.toUpperCase(),'mono',12,t.accent,'font-weight="700"')}${lines.map((l,j)=>text(18,50+j*18,l,'sans',13,t.ink)).join('')}`))}
- for(const [key,label] of [['portfolio','Portfolio'],['linkedin','LinkedIn'],['contact','Contact']]){const primary=key==='contact';await save(`cta-${key}-${mode}.svg`,svg(250,48,`<rect x="1" y="1" width="248" height="46" rx="4" fill="${primary?t.accent:t.card}" stroke="${primary?t.accent:t.line}"/>${text(18,30,primary?'> Contact':label,'mono',14,primary?t.bg:t.ink,'font-weight="700"')}`))}
- await save(`contribution-snake-${mode}.svg`,svg(830,112,`${grid(t)}<rect x="1" y="1" width="828" height="110" rx="4" fill="${t.card}" stroke="${t.line}"/>${Array.from({length:75},(_,i)=>{const c=[t.grid,'#b9d8ca','#82c8aa',t.accent,t.accent][(i*7+3)%5];return `<rect x="${26+i%25*31}" y="${31+Math.floor(i/25)*25}" width="15" height="15" rx="2" fill="${c}"/>`}).join('')}`));
+
+const out = new URL('../assets/', import.meta.url);
+const mono = 'ui-monospace, SFMono-Regular, Consolas, monospace';
+
+// Direction B palette — preview/preview-b.html
+const themes = {
+  light: {
+    bg: '#f7f8f4',
+    ink: '#14201d',
+    muted: '#597068',
+    line: '#cbd6d0',
+    card: '#ffffff',
+    accent: '#087e5b',
+  },
+  dark: {
+    bg: '#0b1110',
+    ink: '#d7f5e9',
+    muted: '#8eada2',
+    line: '#263c35',
+    card: '#101917',
+    accent: '#4ee3ad',
+  },
+};
+
+const esc = (v) =>
+  String(v)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
+
+const svg = (w, h, body) =>
+  `<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img"><style>.mono{font-family:${mono}}@media (prefers-reduced-motion:reduce){.cursor{animation:none}}.cursor{animation:blink 1.8s steps(1,end) infinite}@keyframes blink{50%{opacity:0}}</style>${body}</svg>`;
+
+const grid = (t) =>
+  `<defs><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="${t.line}" stroke-opacity="0.55"/></pattern></defs><rect width="100%" height="100%" fill="${t.bg}"/><rect width="100%" height="100%" fill="url(#grid)"/>`;
+
+const text = (x, y, v, size, color, extra = '') =>
+  `<text x="${x}" y="${y}" class="mono" font-size="${size}" fill="${color}" ${extra}>${esc(v)}</text>`;
+
+const wrap = (v, n) => {
+  const rows = [''];
+  for (const word of v.split(' ')) {
+    const line = rows.at(-1);
+    if (`${line} ${word}`.trim().length > n) rows.push(word);
+    else rows[rows.length - 1] = `${line} ${word}`.trim();
+  }
+  return rows;
+};
+
+const save = (name, content) => writeFile(new URL(name, out), content);
+
+await mkdir(out, { recursive: true });
+
+for (const [mode, t] of Object.entries(themes)) {
+  // Terminal header matching Direction B
+  await save(
+    `banner-${mode}.svg`,
+    svg(
+      830,
+      248,
+      `${grid(t)}<rect x="18" y="18" width="794" height="212" fill="${t.card}" stroke="${t.line}"/><path d="M18 51H812" stroke="${t.line}"/><circle cx="38" cy="34" r="4" fill="${t.accent}"/>${text(52, 38, 'adil@github:~/profile-readme', 12, t.muted)}${text(42, 82, '$ whoami', 13, t.accent)}${text(42, 128, profile.name, 42, t.ink, 'font-weight="700" letter-spacing="-1.5"')}${text(42, 164, profile.role, 14, t.muted)}${text(42, 188, profile.summary, 14, t.muted)}<rect class="cursor" x="42" y="208" width="9" height="2" fill="${t.accent}"/>`
+    )
+  );
+
+  for (const label of ['FEATURED_WORK', 'STACK', 'NOW']) {
+    await save(
+      `label-${label.toLowerCase()}-${mode}.svg`,
+      svg(830, 28, `${text(0, 18, `// ${label}`, 12, t.accent)}`)
+    );
+  }
+
+  for (const p of profile.projects) {
+    const lines = wrap(p.description, 88);
+    const h = 86 + lines.length * 16;
+    await save(
+      `project-${p.number}-${mode}.svg`,
+      svg(
+        830,
+        h,
+        `<rect x="1" y="1" width="828" height="${h - 2}" fill="${t.card}" stroke="${t.line}"/>${text(16, 26, `[${p.number}] ${p.category}`, 11, t.accent)}${text(16, 50, p.name, 16, t.ink, 'font-weight="700"')}${lines.map((l, i) => text(16, 74 + i * 16, l, 12, t.muted)).join('')}`
+      )
+    );
+  }
+
+  for (const [i, [label, values]] of profile.stack.entries()) {
+    const lines = wrap(values, 42);
+    const h = 44 + lines.length * 16;
+    await save(
+      `stack-${String(i + 1).padStart(2, '0')}-${mode}.svg`,
+      svg(
+        400,
+        h,
+        `<rect x="0" y="0" width="400" height="${h}" fill="${t.card}"/><rect x="0" y="0" width="2" height="${h}" fill="${t.accent}"/>${text(14, 22, `${label}:`, 12, t.accent, 'font-weight="700"')}${lines.map((l, j) => text(14, 42 + j * 16, l, 12, t.ink)).join('')}`
+      )
+    );
+  }
+
+  const ctas = [
+    ['portfolio', './portfolio', true],
+    ['linkedin', 'linkedin', false],
+    ['contact', 'contact', false],
+  ];
+  for (const [key, label, primary] of ctas) {
+    const w = Math.ceil(24 + label.length * 8.4);
+    await save(
+      `cta-${key}-${mode}.svg`,
+      svg(
+        w,
+        34,
+        `<rect x="1" y="1" width="${w - 2}" height="32" fill="${t.card}" stroke="${primary ? t.accent : t.line}"/>${text(12, 22, label, 13, primary ? t.accent : t.ink)}`
+      )
+    );
+  }
+
+  // Now panel — dashed border, status prompt (matches Direction B)
+  const nowH = 110;
+  await save(
+    `now-${mode}.svg`,
+    svg(
+      830,
+      nowH,
+      `<rect x="1" y="1" width="828" height="${nowH - 2}" fill="${t.card}" stroke="${t.line}" stroke-dasharray="5 4"/><text x="16" y="28" class="mono" font-size="13" fill="${t.muted}">Software Engineer at <tspan fill="${t.ink}" font-weight="700">System Logic</tspan>, Faisalabad. Shipping production React web</text>${text(16, 48, 'applications, Expo mobile clients, and API integrations.', 13, t.muted)}${text(16, 76, 'status:', 13, t.accent)}${text(78, 76, profile.availability, 13, t.muted)}`
+    )
+  );
+
+  await save(
+    `footer-${mode}.svg`,
+    svg(
+      830,
+      40,
+      `<path d="M0 1H830" stroke="${t.line}"/>${text(0, 26, '$', 13, t.ink)}${text(16, 26, 'open adilmasood.dev', 13, t.accent)}<rect class="cursor" x="178" y="16" width="8" height="14" fill="${t.accent}"/>`
+    )
+  );
+
+  await save(
+    `contribution-snake-${mode}.svg`,
+    svg(
+      830,
+      112,
+      `${grid(t)}<rect x="1" y="1" width="828" height="110" fill="${t.card}" stroke="${t.line}"/>${Array.from({ length: 75 }, (_, i) => {
+        const c = [t.line, '#b9d8ca', '#82c8aa', t.accent, t.accent][(i * 7 + 3) % 5];
+        return `<rect x="${26 + (i % 25) * 31}" y="${31 + Math.floor(i / 25) * 25}" width="15" height="15" fill="${c}"/>`;
+      }).join('')}`
+    )
+  );
 }
