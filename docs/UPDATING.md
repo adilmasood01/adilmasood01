@@ -1,21 +1,15 @@
 # Updating the profile README
 
-Visual direction is **Direction B** (`preview/preview-b.html`): terminal chrome, mono type, accent `#087e5b` / `#4ee3ad`.
+The profile uses Direction B: a terminal-style SVG hero with native GitHub Markdown content for mobile readability and accessibility.
 
-`data/profile.json` is the single source of truth for project details, stack entries, and links.
+`data/profile.json` is the source of truth for the hero’s personal copy, project details, stack, links, and current status. Update that file and then run `npm.cmd run build:assets` in Windows PowerShell (or `npm run build:assets` elsewhere). The local build generates only `banner-light.svg` and `banner-dark.svg`.
 
-## Add or edit a project
+## Update the README content
 
-1. Update the relevant object in `projects`.
-2. Run `node scripts/build-assets.mjs` (or `npm.cmd run build:assets` on Windows PowerShell).
-3. Add the corresponding light/dark project `<picture>` row to `README.md` if adding a project. Link labels use `[Live]` / `[Demo]` / `[Case study]` to match Direction B.
-
-## Change the stack or links
-
-1. Update `stack` or `links` in `data/profile.json`.
-2. Rebuild assets with `node scripts/build-assets.mjs`.
-3. For link changes, also update the matching README anchor. CTA SVGs are visual labels (`./portfolio`, `linkedin`, `contact`); anchors provide destinations.
+The native README sections mirror `profile.json`. When you change projects, stack, links, location, availability, or status, update the corresponding README text as well.
 
 ## Contribution visual
 
-The scheduled workflow writes the light and dark contribution SVGs into `assets/`. Enable GitHub Actions and allow workflows to have read and write permissions before the first run.
+The scheduled GitHub Action is the only generator of `assets/contribution-snake-light.svg` and `assets/contribution-snake-dark.svg`. Do not generate or overwrite those files locally. Enable GitHub Actions and grant workflows read/write permissions before its first run.
+
+Use `preview.html` to inspect the GitHub-style layout. Its `390px` control checks the phone-width presentation, and its theme control checks the light/dark asset variants.

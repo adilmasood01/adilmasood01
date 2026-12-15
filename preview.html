@@ -1,154 +1,75 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>README preview — Direction B</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitHub profile README preview</title>
   <style>
-    :root {
-      color-scheme: light;
-      --bg: #ffffff;
-      --fg: #1f2328;
-      --muted: #59636e;
-      --border: #d1d9e0;
-      --link: #0969da;
-    }
-    html.dark {
-      color-scheme: dark;
-      --bg: #0d1117;
-      --fg: #e6edf3;
-      --muted: #9198a1;
-      --border: #3d444d;
-      --link: #4493f8;
-    }
+    :root { color-scheme: light; --bg:#fff; --fg:#1f2328; --muted:#59636e; --border:#d1d9e0; --link:#0969da; --code:#f6f8fa; }
+    html.dark { color-scheme: dark; --bg:#0d1117; --fg:#e6edf3; --muted:#9198a1; --border:#3d444d; --link:#4ee3ad; --code:#161b22; }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--fg);
-      font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    }
-    .bar {
-      position: sticky;
-      top: 0;
-      z-index: 2;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      padding: 12px 20px;
-      border-bottom: 1px solid var(--border);
-      background: var(--bg);
-      font-size: 14px;
-    }
-    .bar span { color: var(--muted); }
-    button {
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--fg);
-      border-radius: 6px;
-      padding: 6px 12px;
-      font: inherit;
-      cursor: pointer;
-    }
-    .readme {
-      max-width: 896px;
-      margin: 0 auto;
-      padding: 24px 32px 80px;
-    }
-    .readme img { max-width: 100%; height: auto; }
-    .center { text-align: center; }
-    .hero { max-width: 830px; margin: 0 auto; }
-    .ctas { margin: 12px 0 8px; text-align: left; }
-    .ctas a { display: inline-block; margin: 0 6px 0 0; text-decoration: none; }
-    .ctas img { height: 34px; width: auto; display: block; }
-    .project { margin: 0 0 18px; }
-    .project a { color: var(--link); text-decoration: none; margin-right: 12px; font-size: 14px; }
-    .project a:hover { text-decoration: underline; }
-    table { width: 100%; border-collapse: collapse; margin: 8px 0 16px; }
-    td { width: 50%; vertical-align: top; padding: 4px; }
-    .section { margin: 20px 0 8px; }
-    .footer { margin: 20px 0; }
+    body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; }
+    .bar { position:sticky; top:0; z-index:1; display:flex; justify-content:space-between; gap:12px; align-items:center; padding:12px 20px; border-bottom:1px solid var(--border); background:var(--bg); }
+    .bar span { color:var(--muted); font-size:14px; }
+    .controls { display:flex; gap:8px; }
+    button { border:1px solid var(--border); border-radius:6px; padding:6px 10px; background:var(--bg); color:var(--fg); font:inherit; cursor:pointer; }
+    .frame { margin:0 auto; max-width:960px; padding:24px 32px 80px; }
+    .readme { max-width:896px; margin:auto; }
+    .readme.mobile { width:390px; max-width:100%; }
+    .readme img { max-width:100%; height:auto; }
+    .hero, .snake { text-align:center; }
+    .proof { color:var(--muted); }
+    a { color:var(--link); }
+    code, pre { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+    code { padding:.15em .35em; border-radius:4px; background:var(--code); font-size:.9em; }
+    pre { overflow:auto; padding:16px; border-radius:6px; background:var(--code); }
+    table { width:100%; border-collapse:collapse; margin:16px 0; }
+    th, td { padding:6px 13px; border:1px solid var(--border); text-align:left; }
+    .footer { color:var(--muted); font-size:14px; }
+    @media (max-width:520px) { .bar { align-items:flex-start; } .bar span { display:none; } .frame { padding:20px 16px 56px; } }
   </style>
 </head>
 <body>
-  <div class="bar">
-    <span>GitHub profile README preview · Direction B</span>
-    <button id="theme" type="button">Dark</button>
-  </div>
-  <article class="readme">
-    <div class="hero">
-      <img data-asset="banner" src="./assets/banner-light.svg" width="830" alt="Muhammad Adil Masood — Full-Stack Software Engineer. Web, mobile, APIs, and production systems.">
-      <div class="ctas">
-        <a href="https://adilmasood.dev"><img data-asset="cta-portfolio" src="./assets/cta-portfolio-light.svg" height="34" alt="./portfolio"></a>
-        <a href="https://www.linkedin.com/in/adil-masood"><img data-asset="cta-linkedin" src="./assets/cta-linkedin-light.svg" height="34" alt="linkedin"></a>
-        <a href="https://adilmasood.dev"><img data-asset="cta-contact" src="./assets/cta-contact-light.svg" height="34" alt="contact"></a>
-      </div>
-    </div>
-
-    <div class="section"><img data-asset="label-featured_work" src="./assets/label-featured_work-light.svg" width="830" alt="// FEATURED_WORK"></div>
-
-    <div class="project">
-      <img data-asset="project-01" src="./assets/project-01-light.svg" width="830" alt="COOWN">
-      <div><a href="https://coown.finance/">[Live]</a><a href="https://adilmasood.dev/projects/coown">[Case study]</a></div>
-    </div>
-    <div class="project">
-      <img data-asset="project-02" src="./assets/project-02-light.svg" width="830" alt="Nadriverzum">
-      <div><a href="https://nadriverzum.org/">[Live]</a><a href="https://adilmasood.dev/projects/nadriverzum">[Case study]</a></div>
-    </div>
-    <div class="project">
-      <img data-asset="project-03" src="./assets/project-03-light.svg" width="830" alt="VoiceCraft">
-      <div><a href="https://www.voicecrafttool.com">[Live]</a><a href="https://adilmasood.dev/projects/voicecraft">[Case study]</a></div>
-    </div>
-    <div class="project">
-      <img data-asset="project-04" src="./assets/project-04-light.svg" width="830" alt="CivicResolve">
-      <div><a href="https://civic-resolve-one.vercel.app/">[Demo]</a><a href="https://adilmasood.dev/projects/civicresolve">[Case study]</a></div>
-    </div>
-    <div class="project">
-      <img data-asset="project-05" src="./assets/project-05-light.svg" width="830" alt="VocalFusion">
-      <div><a href="https://adilmasood.dev/projects/vocalfusion">[Case study]</a></div>
-    </div>
-
-    <div class="section"><img data-asset="label-stack" src="./assets/label-stack-light.svg" width="830" alt="// STACK"></div>
-    <table>
-      <tr>
-        <td><img data-asset="stack-01" src="./assets/stack-01-light.svg" width="100%" alt="Frontend"></td>
-        <td><img data-asset="stack-02" src="./assets/stack-02-light.svg" width="100%" alt="Backend"></td>
-      </tr>
-      <tr>
-        <td><img data-asset="stack-03" src="./assets/stack-03-light.svg" width="100%" alt="Data"></td>
-        <td><img data-asset="stack-04" src="./assets/stack-04-light.svg" width="100%" alt="Payments"></td>
-      </tr>
-      <tr>
-        <td><img data-asset="stack-05" src="./assets/stack-05-light.svg" width="100%" alt="Web3"></td>
-        <td><img data-asset="stack-06" src="./assets/stack-06-light.svg" width="100%" alt="Mobile"></td>
-      </tr>
-    </table>
-
-    <div class="section"><img data-asset="label-now" src="./assets/label-now-light.svg" width="830" alt="// NOW"></div>
-    <img data-asset="now" src="./assets/now-light.svg" width="830" alt="Now">
-
-    <div class="footer">
-      <a href="https://adilmasood.dev"><img data-asset="footer" src="./assets/footer-light.svg" width="830" alt="$ open adilmasood.dev"></a>
-    </div>
-
-    <div class="center">
-      <img data-asset="contribution-snake" src="./assets/contribution-snake-light.svg" width="830" alt="GitHub contribution activity">
-    </div>
-  </article>
+  <header class="bar">
+    <span>GitHub profile README preview · native mobile-readable content</span>
+    <div class="controls"><button id="theme" type="button">Dark</button><button id="mobile" type="button">390px</button></div>
+  </header>
+  <main class="frame">
+    <article class="readme" id="readme">
+      <div class="hero"><img data-asset="banner" src="./assets/banner-light.svg" width="830" alt="Muhammad Adil Masood — Full-Stack Software Engineer. Web, mobile, APIs, and production systems."></div>
+      <p class="proof">Full-Stack Software Engineer · React, Next.js, Node, React Native · Faisalabad, PKT · Open to remote contracts.</p>
+      <p><a href="https://adilmasood.dev">View selected work</a> · <a href="https://www.linkedin.com/in/adil-masood">LinkedIn</a> · <a href="mailto:hello@adilmasood.dev">Email</a></p>
+      <h2>Featured work</h2>
+      <p><strong>COOWN</strong><br>Treasury infrastructure for SMEs and startups — accounts, approvals, governance, invoicing, and regulated euro rails.<br><code>FinTech / Treasury</code> · <a href="https://coown.finance/"><code>live ↗</code></a> · <a href="https://adilmasood.dev/projects/coown"><code>case study →</code></a></p>
+      <p><strong>Nadriverzum</strong><br>React web and Expo mobile for a community network — galaxies, messaging, and ICRC-1 tokens on the Internet Computer.<br><code>Web3 / Community / Mobile</code> · <a href="https://nadriverzum.org/"><code>live ↗</code></a> · <a href="https://adilmasood.dev/projects/nadriverzum"><code>case study →</code></a></p>
+      <p><strong>VoiceCraft</strong><br>Browser-based AI suite for transcripts, summaries, scripts, and audio — 28 tools, local-first, in production.<br><code>AI / Voice / SaaS</code> · <a href="https://www.voicecrafttool.com"><code>live ↗</code></a> · <a href="https://adilmasood.dev/projects/voicecraft"><code>case study →</code></a></p>
+      <p><a href="https://adilmasood.dev">More work →</a></p>
+      <h2>Stack</h2>
+      <pre>Frontend: React, Next.js, TypeScript, Tailwind CSS
+Backend:  Node.js, Express, REST APIs
+Data:     Supabase, PostgreSQL, MongoDB, MySQL
+Payments: Stripe
+Web3:     Motoko, Internet Computer, ICRC-1
+Mobile:   React Native, Expo</pre>
+      <h2>Now</h2>
+      <p>Software Engineer at System Logic, Faisalabad. Shipping production React web applications, Expo mobile clients, and API integrations. Open for product builds and remote contracts.</p>
+      <p><a href="mailto:hello@adilmasood.dev"><code>$ mail adil</code></a></p>
+      <div class="snake"><img data-asset="contribution-snake" src="./assets/contribution-snake-light.svg" width="830" alt="GitHub contribution activity"></div>
+      <p class="footer">Muhammad Adil Masood · Full-Stack Software Engineer · Faisalabad, PKT · <a href="https://adilmasood.dev">adilmasood.dev</a> · <a href="mailto:hello@adilmasood.dev">hello@adilmasood.dev</a></p>
+    </article>
+  </main>
   <script>
     const root = document.documentElement;
-    const button = document.getElementById("theme");
+    const readme = document.getElementById('readme');
+    const theme = document.getElementById('theme');
+    const mobile = document.getElementById('mobile');
     function apply(dark) {
-      root.classList.toggle("dark", dark);
-      const mode = dark ? "dark" : "light";
-      document.querySelectorAll("[data-asset]").forEach((img) => {
-        img.src = `./assets/${img.dataset.asset}-${mode}.svg`;
-      });
-      button.textContent = dark ? "Light" : "Dark";
+      root.classList.toggle('dark', dark);
+      document.querySelectorAll('[data-asset]').forEach((image) => { image.src = `./assets/${image.dataset.asset}-${dark ? 'dark' : 'light'}.svg`; });
+      theme.textContent = dark ? 'Light' : 'Dark';
     }
-    button.addEventListener("click", () => apply(!root.classList.contains("dark")));
-    if (new URLSearchParams(location.search).get("theme") === "dark") apply(true);
+    theme.addEventListener('click', () => apply(!root.classList.contains('dark')));
+    mobile.addEventListener('click', () => { const enabled = readme.classList.toggle('mobile'); mobile.textContent = enabled ? 'Desktop' : '390px'; });
   </script>
 </body>
 </html>
