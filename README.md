@@ -15,17 +15,25 @@ Full-Stack Software Engineer · React, Next.js, Node, React Native · Faisalabad
 
 ## Featured work
 
-**COOWN**<br>
-Treasury infrastructure for SMEs and startups — accounts, approvals, governance, invoicing, and regulated euro rails.<br>
-`FinTech / Treasury` · <a href="https://coown.finance/" aria-label="View COOWN live site"><code>live ↗</code></a> · <a href="https://adilmasood.dev/projects/coown" aria-label="Read the COOWN case study"><code>case study →</code></a>
+### `[01]` Team project management
 
-**Nadriverzum**<br>
-React web and Expo mobile for a community network — galaxies, messaging, and ICRC-1 tokens on the Internet Computer.<br>
-`Web3 / Community / Mobile` · <a href="https://nadriverzum.org/" aria-label="View Nadriverzum live site"><code>live ↗</code></a> · <a href="https://adilmasood.dev/projects/nadriverzum" aria-label="Read the Nadriverzum case study"><code>case study →</code></a>
+The board moves cards immediately and restores their previous positions if the REST API rejects a move. Tests cover failed saves and team permissions.<br>
+`Private source`
 
-**VoiceCraft**<br>
-Browser-based AI suite for transcripts, summaries, scripts, and audio — 28 tools, local-first, in production.<br>
-`AI / Voice / SaaS` · <a href="https://www.voicecrafttool.com" aria-label="View VoiceCraft live site"><code>live ↗</code></a> · <a href="https://adilmasood.dev/projects/voicecraft" aria-label="Read the VoiceCraft case study"><code>case study →</code></a>
+### `[02]` Retail checkout and inventory
+
+Cashiers can retry an unchanged sale in the same session without recording it twice. Checkout records the sale and updates stock together. Integration tests cover two sales competing for the last units.<br>
+`Private source`
+
+### `[03]` Public service requests
+
+Residents track requests and confirm resolutions. Staff can share private notes on the same case. Browser tests verify that role-based access keeps those notes hidden from residents.<br>
+`Private source`
+
+### `[04]` Storefront and shopping cart
+
+A Next.js storefront built with React and TypeScript reads products from MongoDB through a catalog API. React Context combines quantities when shoppers add the same item again and saves the cart in the browser. Checkout is simulated.<br>
+`Public code sample` · <a href="https://github.com/adilmasood01/store"><code>View repository</code></a> · <a href="https://github.com/adilmasood01/store/blob/d3c124537e1d189d90636fe9aa86744cba35235b/models/Product.ts"><code>Product model</code></a> · <a href="https://github.com/adilmasood01/store/blob/d3c124537e1d189d90636fe9aa86744cba35235b/src/app/api/featured-products/route.ts"><code>Catalog API</code></a> · <a href="https://github.com/adilmasood01/store/blob/d3c124537e1d189d90636fe9aa86744cba35235b/src/app/context/CartContext.tsx#L43"><code>Cart state</code></a>
 
 <a href="https://adilmasood.dev" aria-label="View more of Muhammad Adil Masood's work">More work →</a>
 

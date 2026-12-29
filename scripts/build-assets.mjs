@@ -34,7 +34,16 @@ for (const [mode, theme] of Object.entries(themes)) {
     svg(
       830,
       248,
-      `${grid(theme)}<rect x="18" y="18" width="794" height="212" fill="${theme.card}" stroke="${theme.line}"/><path d="M18 51H812" stroke="${theme.line}"/><circle cx="38" cy="34" r="4" fill="${theme.accent}"/>${text(52, 38, profile.terminal.path, 12, theme.muted)}${text(42, 82, profile.terminal.prompt, 13, theme.accent)}${text(42, 128, profile.name, 42, theme.ink, 'font-weight="700" letter-spacing="-1.5"')}${text(42, 164, profile.role, 14, theme.muted)}${text(42, 188, profile.summary, 14, theme.muted)}<rect class="cursor" x="42" y="208" width="9" height="2" fill="${theme.accent}"/>`
+      `${grid(theme)}
+      <rect x="18" y="18" width="794" height="212" fill="${theme.card}" stroke="${theme.line}"/>
+      <path d="M18 55H812" stroke="${theme.line}"/>
+      <circle cx="40" cy="37" r="5" fill="${theme.accent}"/>
+      ${text(56, 42, profile.terminal.path, 15, theme.muted)}
+      ${text(46, 91, profile.terminal.prompt, 18, theme.accent)}
+      <rect class="cursor" x="${48 + profile.terminal.prompt.length * 11}" y="77" width="9" height="16" fill="${theme.accent}"/>
+      <text x="44" y="146" font-family="Georgia,serif" font-size="54" font-weight="bold" letter-spacing="-2" fill="${theme.ink}">${esc(profile.name)}</text>
+      ${text(46, 179, profile.role, 19, theme.accent)}
+      ${text(46, 206, profile.summary, 17, theme.muted)}`
     )
   );
 }

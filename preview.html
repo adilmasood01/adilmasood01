@@ -3,73 +3,132 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GitHub profile README preview</title>
+  <title>Muhammad Adil Masood · Profile preview</title>
   <style>
-    :root { color-scheme: light; --bg:#fff; --fg:#1f2328; --muted:#59636e; --border:#d1d9e0; --link:#0969da; --code:#f6f8fa; }
-    html.dark { color-scheme: dark; --bg:#0d1117; --fg:#e6edf3; --muted:#9198a1; --border:#3d444d; --link:#4ee3ad; --code:#161b22; }
-    * { box-sizing: border-box; }
-    body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; }
-    .bar { position:sticky; top:0; z-index:1; display:flex; justify-content:space-between; gap:12px; align-items:center; padding:12px 20px; border-bottom:1px solid var(--border); background:var(--bg); }
-    .bar span { color:var(--muted); font-size:14px; }
-    .controls { display:flex; gap:8px; }
-    button { border:1px solid var(--border); border-radius:6px; padding:6px 10px; background:var(--bg); color:var(--fg); font:inherit; cursor:pointer; }
-    .frame { margin:0 auto; max-width:960px; padding:24px 32px 80px; }
-    .readme { max-width:896px; margin:auto; }
-    .readme.mobile { width:390px; max-width:100%; }
-    .readme img { max-width:100%; height:auto; }
-    .hero, .snake { text-align:center; }
-    .proof { color:var(--muted); }
-    a { color:var(--link); }
-    code, pre { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
-    code { padding:.15em .35em; border-radius:4px; background:var(--code); font-size:.9em; }
-    pre { overflow:auto; padding:16px; border-radius:6px; background:var(--code); }
-    table { width:100%; border-collapse:collapse; margin:16px 0; }
-    th, td { padding:6px 13px; border:1px solid var(--border); text-align:left; }
-    .footer { color:var(--muted); font-size:14px; }
-    @media (max-width:520px) { .bar { align-items:flex-start; } .bar span { display:none; } .frame { padding:20px 16px 56px; } }
+    :root {
+      color-scheme: light;
+      --paper:#f7f8f4; --card:#fff; --ink:#14201d; --muted:#4e635b; --line:#cbd6d0; --accent:#087252;
+      --mono:ui-monospace,Consolas,monospace;
+    }
+    .dark {
+      color-scheme: dark;
+      --paper:#0b1110; --card:#101917; --ink:#e5f4ed; --muted:#a6bdb4; --line:#304740; --accent:#4ee3ad;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 system-ui,sans-serif; }
+    a { color:var(--accent); text-underline-offset:4px; }
+    a:hover { color:var(--ink); }
+    .bar, nav, footer, .actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px 20px; }
+    .bar { justify-content:center; padding:12px; background:var(--card); border-bottom:1px solid var(--line); font:13px var(--mono); }
+    button { padding:7px 12px; background:var(--paper); color:var(--ink); border:1px solid var(--line); cursor:pointer; font:inherit; }
+    button:hover, button:focus-visible { border-color:var(--accent); color:var(--accent); }
+    main { width:min(830px,100%); margin:28px auto 60px; container-type:inline-size; }
+    main.mobile { width:min(390px,100%); }
+    img { display:block; width:100%; }
+    .content { padding:0 2.2%; }
+    .intro { color:var(--muted); margin:6px 0 12px; }
+    nav, .actions, footer { font:14px/1.6 var(--mono); }
+    h2 { display:flex; align-items:center; gap:14px; font:600 14px var(--mono); letter-spacing:.09em; text-transform:uppercase; margin:42px 0 18px; }
+    h2::before { content:"//"; color:var(--accent); }
+    h2::after { content:""; height:1px; background:var(--line); flex:1; }
+    .projects, dl { display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin:0 0 16px; }
+    article, dl div { background:var(--card); padding:22px; }
+    small, dt { color:var(--accent); font:600 12px/1.5 var(--mono); }
+    h3 { font: bold 24px/1.16 Georgia,serif; letter-spacing:-.025em; margin:10px 0; }
+    article p, dd { margin:0; color:var(--muted); font-size:15px; }
+    .actions { margin-top:16px; font-size:13px; }
+    dl div { padding:14px 20px; }
+    dd { margin-top:4px; }
+    .now { border-left:3px solid var(--accent); padding-left:18px; }
+    footer { border-top:1px solid var(--line); padding-top:18px; justify-content:space-between; }
+    @container (max-width:660px) {
+      .projects, dl { grid-template-columns:1fr; }
+      .content { padding:0 5%; }
+      .intro { font-size:14px; }
+      h2 { margin-top:32px; }
+      article { padding:18px; }
+    }
   </style>
 </head>
 <body>
   <header class="bar">
-    <span>GitHub profile README preview · native mobile-readable content</span>
-    <div class="controls"><button id="theme" type="button">Dark</button><button id="mobile" type="button">390px</button></div>
+    <span>Preview · A + B</span>
+    <button id="theme" type="button">Dark</button>
+    <button id="mobile" type="button">390px</button>
   </header>
-  <main class="frame">
-    <article class="readme" id="readme">
-      <div class="hero"><img data-asset="banner" src="./assets/banner-light.svg" width="830" alt="Muhammad Adil Masood — Full-Stack Software Engineer. Web, mobile, APIs, and production systems."></div>
-      <p class="proof">Full-Stack Software Engineer · React, Next.js, Node, React Native · Faisalabad, PKT · Open to remote contracts.</p>
-      <p><a href="https://adilmasood.dev">View selected work</a> · <a href="https://www.linkedin.com/in/adil-masood">LinkedIn</a> · <a href="mailto:hello@adilmasood.dev">Email</a></p>
+  <main id="readme">
+    <img data-asset="banner" src="./assets/banner-light.svg" alt="Muhammad Adil Masood — Full-Stack Software Engineer. Web, mobile, APIs, and production systems.">
+    <div class="content">
+      <p class="intro">React, Next.js, Node, React Native · Faisalabad, PKT · Open to remote contracts.</p>
+      <nav>
+        <a href="https://adilmasood.dev">Portfolio ↗</a>
+        <a href="https://www.linkedin.com/in/adil-masood">LinkedIn ↗</a>
+        <a href="mailto:hello@adilmasood.dev">Email ↗</a>
+      </nav>
       <h2>Featured work</h2>
-      <p><strong>COOWN</strong><br>Treasury infrastructure for SMEs and startups — accounts, approvals, governance, invoicing, and regulated euro rails.<br><code>FinTech / Treasury</code> · <a href="https://coown.finance/"><code>live ↗</code></a> · <a href="https://adilmasood.dev/projects/coown"><code>case study →</code></a></p>
-      <p><strong>Nadriverzum</strong><br>React web and Expo mobile for a community network — galaxies, messaging, and ICRC-1 tokens on the Internet Computer.<br><code>Web3 / Community / Mobile</code> · <a href="https://nadriverzum.org/"><code>live ↗</code></a> · <a href="https://adilmasood.dev/projects/nadriverzum"><code>case study →</code></a></p>
-      <p><strong>VoiceCraft</strong><br>Browser-based AI suite for transcripts, summaries, scripts, and audio — 28 tools, local-first, in production.<br><code>AI / Voice / SaaS</code> · <a href="https://www.voicecrafttool.com"><code>live ↗</code></a> · <a href="https://adilmasood.dev/projects/voicecraft"><code>case study →</code></a></p>
-      <p><a href="https://adilmasood.dev">More work →</a></p>
+      <div class="projects">
+        <article>
+          <small>[01] Private source</small>
+          <h3>Team project management</h3>
+          <p>The board moves cards immediately and restores their previous positions if the REST API rejects a move. Tests cover failed saves and team permissions.</p>
+        </article>
+        <article>
+          <small>[02] Private source</small>
+          <h3>Retail checkout and inventory</h3>
+          <p>Cashiers can retry an unchanged sale in the same session without recording it twice. Checkout records the sale and updates stock together. Integration tests cover two sales competing for the last units.</p>
+        </article>
+        <article>
+          <small>[03] Private source</small>
+          <h3>Public service requests</h3>
+          <p>Residents track requests and confirm resolutions. Staff can share private notes on the same case. Browser tests verify that role-based access keeps those notes hidden from residents.</p>
+        </article>
+        <article>
+          <small>[04] Public code sample</small>
+          <h3>Storefront and shopping cart</h3>
+          <p>A Next.js storefront built with React and TypeScript reads products from MongoDB through a catalog API. React Context combines quantities when shoppers add the same item again and saves the cart in the browser. Checkout is simulated.</p>
+          <div class="actions">
+            <a href="https://github.com/adilmasood01/store">View repository</a>
+            <a href="https://github.com/adilmasood01/store/blob/d3c124537e1d189d90636fe9aa86744cba35235b/models/Product.ts">Product model</a>
+            <a href="https://github.com/adilmasood01/store/blob/d3c124537e1d189d90636fe9aa86744cba35235b/src/app/api/featured-products/route.ts">Catalog API</a>
+            <a href="https://github.com/adilmasood01/store/blob/d3c124537e1d189d90636fe9aa86744cba35235b/src/app/context/CartContext.tsx#L43">Cart state</a>
+          </div>
+        </article>
+      </div>
+      <a href="https://adilmasood.dev">More work →</a>
       <h2>Stack</h2>
-      <pre>Frontend: React, Next.js, TypeScript, Tailwind CSS
-Backend:  Node.js, Express, REST APIs
-Data:     Supabase, PostgreSQL, MongoDB, MySQL
-Payments: Stripe
-Web3:     Motoko, Internet Computer, ICRC-1
-Mobile:   React Native, Expo</pre>
+      <dl>
+        <div><dt>Frontend</dt><dd>React · Next.js · TypeScript · Tailwind CSS</dd></div>
+        <div><dt>Backend</dt><dd>Node.js · Express · REST APIs</dd></div>
+        <div><dt>Data</dt><dd>Supabase · PostgreSQL · MongoDB · MySQL</dd></div>
+        <div><dt>Payments</dt><dd>Stripe</dd></div>
+        <div><dt>Web3</dt><dd>Motoko · Internet Computer · ICRC-1</dd></div>
+        <div><dt>Mobile</dt><dd>React Native · Expo</dd></div>
+      </dl>
       <h2>Now</h2>
-      <p>Software Engineer at System Logic, Faisalabad. Shipping production React web applications, Expo mobile clients, and API integrations. Open for product builds and remote contracts.</p>
-      <p><a href="mailto:hello@adilmasood.dev"><code>$ mail adil</code></a></p>
-      <div class="snake"><img data-asset="contribution-snake" src="./assets/contribution-snake-light.svg" width="830" alt="GitHub contribution activity"></div>
-      <p class="footer">Muhammad Adil Masood · Full-Stack Software Engineer · Faisalabad, PKT · <a href="https://adilmasood.dev">adilmasood.dev</a> · <a href="mailto:hello@adilmasood.dev">hello@adilmasood.dev</a></p>
-    </article>
+      <p class="now">Software Engineer at System Logic, Faisalabad. Shipping production React web applications, Expo mobile clients, and API integrations. Open for product builds and remote contracts.</p>
+      <a href="mailto:hello@adilmasood.dev"><code>$ mail adil</code></a>
+      <img data-asset="contribution-snake" src="./assets/contribution-snake-light.svg" alt="GitHub contribution activity">
+      <footer>
+        <strong>Muhammad Adil Masood</strong>
+        <a href="https://adilmasood.dev">adilmasood.dev</a>
+        <a href="mailto:hello@adilmasood.dev">hello@adilmasood.dev</a>
+      </footer>
+    </div>
   </main>
   <script>
-    const root = document.documentElement;
-    const readme = document.getElementById('readme');
     const theme = document.getElementById('theme');
     const mobile = document.getElementById('mobile');
-    function apply(dark) {
-      root.classList.toggle('dark', dark);
-      document.querySelectorAll('[data-asset]').forEach((image) => { image.src = `./assets/${image.dataset.asset}-${dark ? 'dark' : 'light'}.svg`; });
+    theme.addEventListener('click', () => {
+      const dark = document.documentElement.classList.toggle('dark');
+      for (const image of document.querySelectorAll('[data-asset]')) {
+        image.src = `./assets/${image.dataset.asset}-${dark ? 'dark' : 'light'}.svg`;
+      }
       theme.textContent = dark ? 'Light' : 'Dark';
-    }
-    theme.addEventListener('click', () => apply(!root.classList.contains('dark')));
-    mobile.addEventListener('click', () => { const enabled = readme.classList.toggle('mobile'); mobile.textContent = enabled ? 'Desktop' : '390px'; });
+    });
+    mobile.addEventListener('click', () => {
+      const narrow = document.getElementById('readme').classList.toggle('mobile');
+      mobile.textContent = narrow ? 'Desktop' : '390px';
+    });
   </script>
 </body>
 </html>
